@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A216718_AinZahirah_Rimaniza_Project2</title>
+
+
+    <!-- GOOGLE FONT -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           SOFT PINK COLOUR PALETTE
+        ===================================================== */
+
+        :root {
+
+            --pink-lightest: #fff8fa;
+
+            --pink-light: #fff0f4;
+
+            --pink-soft: #ffe2eb;
+
+            --pink-medium: #f7bfd0;
+
+            --pink-main: #e99ab3;
+
+            --pink-dark: #c96f8e;
+
+            --rose: #a95772;
+
+            --text-dark: #51434a;
+
+            --text-light: #786b71;
+
+            --white: #ffffff;
+
+            --border-pink: #f3d5df;
+
+            --shadow-soft: rgba(201, 111, 142, 0.12);
+
+            --shadow-medium: rgba(201, 111, 142, 0.20);
+
+        }
+
+
+        /* =====================================================
+           GENERAL RESET
+        ===================================================== */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+            scroll-padding-top: 90px;
+
+        }
+
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    var(--pink-lightest) 0%,
+                    #ffffff 45%,
+                    var(--pink-lightest) 100%
+                );
+
+            color: var(--text-dark);
+
+            line-height: 1.8;
+
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+
+        nav {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid var(--border-pink);
+
+            box-shadow:
+                0 4px 20px rgba(201, 111, 142, 0.10);
+
+        }
+
+
+        nav ul {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            list-style: none;
+
+            gap: 35px;
+
+            padding: 17px 20px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        nav a {
+
+            position: relative;
+
+            text-decoration: none;
+
+            color: var(--rose);
+
+            font-size: 0.95rem;
+
+            font-weight: 600;
+
+            transition: 0.3s ease;
+
+        }
+
+
+        nav a::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+
+            bottom: -7px;
+
+            width: 0;
+
+            height: 2px;
+
+            background: var(--pink-main);
+
+            transform: translateX(-50%);
+
+            transition: 0.3s ease;
+
+        }
+
+
+        nav a:hover {
+
+            color: var(--pink-dark);
+
+        }
+
+
+        nav a:hover::after {
+
+            width: 70%;
+
+        }
+
+
+        /* =====================================================
+           HERO SECTION
+        ===================================================== */
+
+        .hero {
+
+            min-height: 88vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 70px 20px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 15%,
+                    rgba(247, 191, 208, 0.55),
+                    transparent 32%
+                ),
+
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(255, 226, 235, 0.8),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #fff8fa,
+                    #fff0f4
+                );
+
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.5);
+
+            top: -120px;
+
+            right: -80px;
+
+        }
+
+
+        .hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+
+            height: 220px;
+
+            border-radius: 50%;
+
+            background: rgba(247, 191, 208, 0.20);
+
+            bottom: -90px;
+
+            left: -70px;
+
+        }
+
+
+        .hero-content {
+
+            max-width: 850px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        /* =====================================================
+           MAIN AIN ZAHIRAH PROFILE PHOTO
+        ===================================================== */
+
+        .avatar {
+
+            width: 175px;
+
+            height: 175px;
+
+            margin: 0 auto 28px;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            background: var(--pink-soft);
+
+            border: 7px solid rgba(255, 255, 255, 0.90);
+
+            box-shadow:
+                0 15px 35px rgba(201, 111, 142, 0.22);
+
+        }
+
+
+        .avatar img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+        }
+
+
+        /* =====================================================
+           HERO TEXT
+        ===================================================== */
+
+        .hero h1 {
+
+            color: var(--rose);
+
+            font-size: 3rem;
+
+            font-weight: 700;
+
+            line-height: 1.3;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .hero p {
+
+            color: var(--text-light);
+
+            font-size: 1.05rem;
+
+            line-height: 2;
+
+        }
+
+
+        /* =====================================================
+           CONTAINER
+        ===================================================== */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 75px 0;
+
+        }
+
+
+        /* =====================================================
+           SECTION TITLE
+        ===================================================== */
+
+        .section-title {
+
+            text-align: center;
+
+            color: var(--rose);
+
+            font-size: 2rem;
+
+            font-weight: 700;
+
+            margin-bottom: 45px;
+
+        }
+
+
+        .section-title::after {
+
+            content: "";
+
+            display: block;
+
+            width: 75px;
+
+            height: 4px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--pink-medium),
+                    var(--pink-main)
+                );
+
+            margin: 12px auto 0;
+
+            border-radius: 50px;
+
+        }
+
+
+        /* =====================================================
+           GENERAL CARDS
+        ===================================================== */
+
+        .card,
+        .group-card,
+        .project-card {
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border: 1px solid #f6dce4;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 10px 30px var(--shadow-soft);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+        }
+
+
+        .card:hover,
+        .group-card:hover,
+        .project-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 16px 35px var(--shadow-medium);
+
+        }
+
+
+        .card {
+
+            padding: 28px;
+
+        }
+
+
+        .group-card {
+
+            padding: 35px;
+
+        }
+
+
+        .project-card {
+
+            padding: 35px;
+
+        }
+
+
+        /* =====================================================
+           HEADINGS
+        ===================================================== */
+
+        h3 {
+
+            color: var(--rose);
+
+            font-size: 1.25rem;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        p {
+
+            color: var(--text-light);
+
+        }
+
+
+        strong {
+
+            color: var(--text-dark);
+
+        }
+
+
+        /* =====================================================
+           GROUP MEMBER GRID
+        ===================================================== */
+
+        .member-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 22px;
+
+            margin-top: 25px;
+
+        }
+
+
+        /* =====================================================
+           MEMBER CARD
+        ===================================================== */
+
+        .member-card {
+
+            background: #ffffff;
+
+            border: 1px solid #f5d8e1;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 25px rgba(201, 111, 142, 0.10);
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+
+        }
+
+
+        .member-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 15px 32px rgba(201, 111, 142, 0.20);
+
+        }
+
+
+        /* =====================================================
+           MEMBER PHOTO
+        ===================================================== */
+
+        .member-image {
+
+            width: 100%;
+
+            height: 250px;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--pink-light),
+                    var(--pink-soft)
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .member-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform 0.4s ease;
+
+        }
+
+
+        .member-card:hover .member-image img {
+
+            transform: scale(1.05);
+
+        }
+
+
+        /* =====================================================
+           MEMBER INFORMATION
+        ===================================================== */
+
+        .member-info {
+
+            padding: 20px 15px 23px;
+
+        }
+
+
+        .member-info h3 {
+
+            color: var(--rose);
+
+            font-size: 1.05rem;
+
+            line-height: 1.5;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .member-role {
+
+            display: inline-block;
+
+            padding: 6px 15px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--pink-light),
+                    var(--pink-soft)
+                );
+
+            border: 1px solid #f2d1dc;
+
+            color: var(--rose);
+
+            font-size: 0.82rem;
+
+            font-weight: 600;
+
+            margin-top: 5px;
+
+        }
+
+
+        /* =====================================================
+           PROJECT SCENARIO
+        ===================================================== */
+
+        .scenario-box {
+
+            margin-top: 30px;
+
+            padding: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--pink-light),
+                    #ffffff
+                );
+
+            border-left: 4px solid var(--pink-main);
+
+            border-radius: 12px;
+
+        }
+
+
+        .scenario-box h3 {
+
+            margin-bottom: 8px;
+
+        }
+
+
+        /* =====================================================
+           VULNERABILITY GRID
+        ===================================================== */
+
+        .grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(320px, 1fr));
+
+            gap: 25px;
+
+        }
+
+
+        /* =====================================================
+           CASE NUMBER
+        ===================================================== */
+
+        .case-number {
+
+            display: inline-block;
+
+            background: var(--pink-soft);
+
+            color: var(--rose);
+
+            padding: 4px 12px;
+
+            border-radius: 30px;
+
+            font-size: 0.8rem;
+
+            font-weight: 600;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        /* =====================================================
+           VIDEO
+        ===================================================== */
+
+        iframe {
+
+            width: 100%;
+
+            height: 220px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            margin: 18px 0;
+
+            box-shadow:
+                0 6px 20px rgba(201, 111, 142, 0.10);
+
+        }
+
+
+        /* =====================================================
+           BUTTON
+        ===================================================== */
+
+        .btn {
+
+            display: inline-block;
+
+            padding: 12px 25px;
+
+            margin-top: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--pink-main),
+                    var(--pink-dark)
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 50px;
+
+            font-weight: 600;
+
+            box-shadow:
+                0 6px 18px rgba(201, 111, 142, 0.20);
+
+            transition: 0.3s ease;
+
+        }
+
+
+        .btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 9px 22px rgba(201, 111, 142, 0.28);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--pink-dark),
+                    var(--rose)
+                );
+
+        }
+
+
+        /* =====================================================
+           SKILLS
+        ===================================================== */
+
+        .skills {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+        }
+
+
+        .skill {
+
+            display: inline-block;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--pink-light),
+                    var(--pink-soft)
+                );
+
+            color: var(--rose);
+
+            padding: 10px 18px;
+
+            border-radius: 50px;
+
+            border: 1px solid #f4d0dc;
+
+            font-size: 0.9rem;
+
+            font-weight: 600;
+
+            transition: 0.3s ease;
+
+        }
+
+
+        .skill:hover {
+
+            background: var(--pink-main);
+
+            color: white;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =====================================================
+           LISTS
+        ===================================================== */
+
+        ul {
+
+            padding-left: 22px;
+
+        }
+
+
+        li {
+
+            margin: 9px 0;
+
+            color: var(--text-light);
+
+        }
+
+
+        li::marker {
+
+            color: var(--pink-dark);
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--pink-main),
+                    var(--pink-dark)
+                );
+
+            text-align: center;
+
+            color: white;
+
+            padding: 38px 20px;
+
+            margin-top: 50px;
+
+            box-shadow:
+                0 -5px 25px rgba(201, 111, 142, 0.12);
+
+        }
+
+
+        footer p {
+
+            color: white;
+
+            margin: 5px 0;
+
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .member-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 768px) {
+
+            nav ul {
+
+                gap: 15px;
+
+                padding: 14px;
+
+            }
+
+
+            nav a {
+
+                font-size: 0.85rem;
+
+            }
+
+
+            .hero {
+
+                min-height: 80vh;
+
+                padding: 60px 20px;
+
+            }
+
+
+            .avatar {
+
+                width: 145px;
+
+                height: 145px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 2rem;
+
+            }
+
+
+            .hero p {
+
+                font-size: 0.95rem;
+
+            }
+
+
+            .container {
+
+                width: 92%;
+
+                padding: 55px 0;
+
+            }
+
+
+            .section-title {
+
+                font-size: 1.65rem;
+
+            }
+
+
+            .group-card,
+            .project-card,
+            .card {
+
+                padding: 22px;
+
+            }
+
+
+            .grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .member-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+                gap: 18px;
+
+            }
+
+
+            .member-image {
+
+                height: 220px;
+
+            }
+
+
+            iframe {
+
+                height: 200px;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL PHONE
+        ===================================================== */
+
+        @media (max-width: 480px) {
+
+            nav ul {
+
+                gap: 10px;
+
+            }
+
+
+            nav a {
+
+                font-size: 0.78rem;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 1.7rem;
+
+            }
+
+
+            .avatar {
+
+                width: 125px;
+
+                height: 125px;
+
+            }
+
+
+            .section-title {
+
+                font-size: 1.45rem;
+
+            }
+
+
+            .member-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .member-image {
+
+                height: 280px;
+
+            }
+
+
+            .skill {
+
+                font-size: 0.8rem;
+
+                padding: 8px 13px;
+
+            }
+
+        }
+
+    
+        /* Additional evidence areas use the original portfolio palette. */
+        .profile-fallback {
+            display: grid;
+            width: 100%;
+            height: 100%;
+            place-items: center;
+            color: var(--rose);
+            font-size: 2.4rem;
+            font-weight: 700;
+        }
+        .profile-photo[hidden], .profile-fallback[hidden] { display: none !important; }
+        .hero .portfolio-id {
+            font-size: .86rem;
+            font-weight: 600;
+            letter-spacing: .02em;
+            overflow-wrap: anywhere;
+            margin-top: 12px;
+        }
+        .profile-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 24px;
+        }
+        .evidence {
+            margin: 18px 0;
+            display: grid;
+            gap: 12px;
+        }
+        .evidence figure {
+            margin: 0;
+            border: 1px solid var(--border-pink);
+            border-radius: 15px;
+            overflow: hidden;
+            background: var(--pink-lightest);
+        }
+        .evidence img {
+            width: 100%;
+            max-height: 330px;
+            object-fit: contain;
+            display: block;
+            background: var(--white);
+        }
+        .evidence figcaption {
+            font-size: .83rem;
+            padding: 8px 12px;
+            color: var(--text-light);
+            text-align: center;
+        }
+        .missing-evidence {
+            display: grid;
+            place-items: center;
+            min-height: 105px;
+            padding: 16px;
+            border: 1px dashed var(--pink-medium);
+            border-radius: 12px;
+            background: var(--pink-lightest);
+            color: var(--rose);
+            font-size: .85rem;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+        .video-slot { margin: 14px 0 18px; }
+        .video-slot iframe { margin: 0; aspect-ratio: 16 / 9; height: auto; display: block; }
+        .video-link, .resource-links a { color: var(--rose); text-decoration: underline; text-underline-offset: 3px; }
+        .video-link { display: inline-block; font-size: .86rem; margin-top: 8px; }
+        .project-grid { display: grid; gap: 25px; }
+        .project-card p + p, .group-card p + p { margin-top: 8px; }
+        .project-card h4 { margin: 18px 0 7px; color: var(--rose); font-size: 1.04rem; }
+        .project-card .evidence { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+        .link-slot { margin-top: 10px; }
+        .link-slot .missing-evidence { min-height: 0; display: inline-block; text-align: left; }
+        .resource-links { margin-bottom: 15px; }
+        .section-intro { margin: -24px auto 28px; text-align: center; max-width: 760px; }
+        .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+        .footer-id { overflow-wrap: anywhere; font-size: .85rem; }
+
+        @media (max-width: 768px) {
+            html { scroll-padding-top: 140px; }
+            .profile-details { grid-template-columns: 1fr; }
+            .hero .portfolio-id { font-size: .72rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; }
+        }
+
+    
+        /* YouTube video previews: preserve the original pink card layout. */
+        .video-slot .youtube-preview {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 15px;
+            background: linear-gradient(145deg, var(--pink-soft), var(--pink-light));
+            color: var(--rose);
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(201, 111, 142, 0.10);
+        }
+        .youtube-preview > img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .youtube-preview .preview-caption {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 10px;
+            font-size: .78rem;
+            line-height: 1.4;
+            color: white;
+            text-shadow: 0 1px 4px rgba(0,0,0,.75);
+        }
+        .youtube-preview .play-button {
+            position: absolute;
+            z-index: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: grid;
+            place-items: center;
+            width: 68px;
+            height: 46px;
+            border-radius: 12px;
+            color: #fff;
+            background: #ff0033;
+            font-size: 1.35rem;
+            box-shadow: 0 4px 18px rgba(0,0,0,.25);
+        }
+        .youtube-preview:hover .play-button { background: #d90028; }
+        .youtube-preview:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+        .youtube-preview.thumbnail-unavailable .preview-caption {
+            color: var(--rose);
+            text-shadow: none;
+            text-align: center;
+        }
+        .video-slot .video-help {
+            margin-top: 6px;
+            font-size: .78rem;
+            line-height: 1.5;
+            color: var(--text-light);
+        }
+        .video-slot iframe {
+            min-height: 200px;
+            background: #111;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#labs">Labs</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#resources">Resources</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <div class="avatar">
+                <div class="profile-fallback" aria-hidden="true">AZ</div>
+                <img class="profile-photo" src="ain.jpeg" alt="Ain Zahirah Binti Ainuddin" hidden>
+            </div>
+            <h1>Ain Zahirah Binti Ainuddin</h1>
+            <p>A216718 • Bachelor of Computer Science<br>
+                TM2213 Mobile Programming / Mobile Application Programming<br>
+                Universiti Kebangsaan Malaysia</p>
+    </header>
+
+    <main>
+        <section class="container" id="profile" aria-labelledby="profile-heading">
+            <h2 class="section-title" id="profile-heading">🌸 Student Profile</h2>
+            <div class="group-card">
+                <h3>Student Details</h3>
+                <div class="profile-details">
+                    <p><strong>Name:</strong> Ain Zahirah Binti Ainuddin</p>
+                    <p><strong>Matric Number:</strong> A216718</p>
+                    <p><strong>Programme:</strong> Bachelor of Computer Science</p>
+                    <p><strong>Instructor:</strong> <span id="instructor-name">Dr Rimaniza</span></p>
+                </div>
+                <div class="scenario-box">
+                    <h3>Introduction &amp; Learning Goals</h3>
+                    <p>I am a Computer Science student at Universiti Kebangsaan Malaysia. My goal in this course is to develop useful Android applications using Kotlin, Jetpack Compose, proper navigation and persistent data. Through WellNest, I aim to improve my understanding of REST APIs, cloud databases and mobile sensors.</p>
+                </div>
+                <div class="scenario-box">
+                    <h3>SDG 3: Good Health and Well-Being</h3>
+                    <p>WellNest supports SDG 3 because it encourages users, especially busy students, to build awareness of everyday wellness routines through simple tracking, activity planning and voluntary community encouragement.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="labs" aria-labelledby="labs-heading">
+            <h2 class="section-title" id="labs-heading">💻 Lab Submissions</h2>
+            <p class="section-intro">My learning journey from building a Compose interface to storing wellness records persistently.</p>
+            <div class="grid">
+
+                <article class="card" id="lab1">
+                    <span class="case-number">LAB 01</span>
+                    <h3>Lab 1 — User Interface</h3>
+                    <p>Built the initial WellNest interface using basic Jetpack Compose layout components, including wellness cards and a home screen.</p>
+                    <div class="video-slot" data-video="lab1" data-title="Lab 1 — User Interface video">
+                        <div class="missing-evidence">Add your unlisted YouTube video for Lab 1.</div>
+                    </div>
+                    <p><strong>Reflection:</strong> I learned how Row, Column, Box, Image and Text organise components on the screen. This helped me understand how spacing, alignment and readable layouts make a mobile interface more usable.</p>
+                </article>
+
+                <article class="card" id="lab2">
+                    <span class="case-number">LAB 02</span>
+                    <h3>Lab 2 — Interaction</h3>
+                    <p>Introduced user interaction and observable UI state through inputs and actions.</p>
+                    <div class="video-slot" data-video="lab2" data-title="Lab 2 — Interaction video">
+                        <div class="missing-evidence">Add your unlisted YouTube video for Lab 2.</div>
+                    </div>
+                    <p><strong>Reflection:</strong> I learned how user actions can change the state displayed in a Compose interface. This helped me understand the relationship between event handling, state and recomposition when implementing interactive wellness trackers.</p>
+                </article>
+
+                <article class="card" id="lab3">
+                    <span class="case-number">LAB 03</span>
+                    <h3>Lab 3 — Material Design</h3>
+                    <p>Improved the app using Material components, consistent styling and accessible visual presentation.</p>
+                    <div class="video-slot" data-video="lab3" data-title="Lab 3 — Material Design video">
+                        <div class="missing-evidence">Add your unlisted YouTube video for Lab 3.</div>
+                    </div>
+                    <p><strong>Reflection:</strong> I learned how cards, buttons, typography and colour choices contribute to a consistent interface. Material Design also helped me organise information into clear sections and communicate interactive actions.</p>
+                </article>
+
+                <article class="card" id="lab4">
+                    <span class="case-number">LAB 04</span>
+                    <h3>Lab 4 — Navigation</h3>
+                    <p>Organised multiple app destinations with Compose Navigation and shared ViewModel state.</p>
+                    <div class="video-slot" data-video="lab4" data-title="Lab 4 — Navigation video">
+                        <div class="missing-evidence">Add your unlisted YouTube video for Lab 4.</div>
+                    </div>
+                    <p><strong>Reflection:</strong> I learned how to assign unique routes and navigate between screens without mixing their UI logic. The shared ViewModel helped my trackers and summary display consistent information across the application.</p>
+                </article>
+
+                <article class="card" id="lab5">
+                    <span class="case-number">LAB 05</span>
+                    <h3>Lab 5 — Room Database</h3>
+                    <p>Integrated Room Database to store water, sleep, activity, mood, profile, reminder and history records locally.</p>
+                    <div class="video-slot" data-video="lab5" data-title="Lab 5 — Room Database video">
+                        <div class="missing-evidence">Add your unlisted YouTube video for Lab 5.</div>
+                    </div>
+                    <p><strong>Reflection:</strong> I learned how entities, DAO queries, repositories and ViewModels work together to save and retrieve information. Using Flow made it possible for the interface to observe Room data changes, while persistent storage allows records to remain available after reopening the app.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="container" id="projects" aria-labelledby="projects-heading">
+            <h2 class="section-title" id="projects-heading">🚀 Project Submissions</h2>
+            <div class="project-grid">
+                <article class="project-card" id="project1">
+                    <span class="case-number">PROJECT 1</span>
+                    <h3>WellNest — Wellness Tracking Application</h3>
+                    <p><strong>SDG:</strong> SDG 3 — Good Health and Well-Being</p>
+                    <h4>Problem Statement</h4>
+                    <p>Busy students may find it difficult to maintain regular wellness habits. WellNest provides a simple place to record daily activities and review personal wellness progress.</p>
+                    <h4>Features</h4>
+                    <p>Multi-screen navigation, shared ViewModel state, water intake tracking, sleep tracking, activity tracking, mood tracking, summary and profile.</p>
+                    <div class="video-slot" data-video="project1" data-title="Project 1 VSR">
+                        <div class="missing-evidence">Add your Project 1 unlisted YouTube VSR.</div>
+                    </div>
+                    <div class="link-slot" data-link="project1" data-label="View on GitHub — Project 1">
+                        <span class="missing-evidence">Add the Project 1 GitHub repository link.</span>
+                    </div>
+                    <h4>Lessons Learned</h4>
+                    <p>Project 1 helped me connect individual screens into a complete application and manage shared data using a ViewModel. I learned the importance of clear navigation, consistent design and providing meaningful feedback when a user records information.</p>
+                </article>
+                <article class="project-card" id="project2">
+                    <span class="case-number">PROJECT 2</span>
+                    <h3>WellNest — Advanced Connected Wellness Application</h3>
+                    <p><strong>SDG:</strong> SDG 3 — Good Health and Well-Being</p>
+                    <h4>Problem Statement</h4>
+                    <p>Monitoring wellness habits alone does not provide current information for planning outdoor activity or opportunities for shared encouragement. Project 2 extends WellNest by combining persistent local records, live weather information, hardware sensor input and optional community check-ins.</p>
+                    <h4>Expanded Features</h4>
+                    <p>12 screens: Home, Water, Sleep, Step Tracker, Mood, Summary, Profile, Reminders, History, Recommendations, Activity Weather and Wellness Community.</p>
+                    <div class="scenario-box">
+                        <h3>Four Technical Pillars</h3>
+                        <ul>
+                            <li><strong>Room Database:</strong> Seven existing entities support offline access to personal wellness records.</li>
+                            <li><strong>REST API:</strong> Retrofit fetches current weather conditions from Open-Meteo for a selected city.</li>
+                            <li><strong>Firebase Firestore:</strong> Anonymous authentication and optional shared wellness check-ins; personal Room records remain local.</li>
+                            <li><strong>Hardware Sensors:</strong> A step counter, where supported, and accelerometer readings demonstrating device motion.</li>
+                        </ul>
+                    </div>
+                    <div class="video-slot" data-video="project2" data-title="Project 2 VSR — maximum three minutes">
+                        <div class="missing-evidence">Add your Project 2 unlisted YouTube VSR (maximum three minutes).</div>
+                    </div>
+                    <div class="link-slot" data-link="project2" data-label="View on GitHub — Project 2">
+                        <span class="missing-evidence">Add the Project 2 GitHub repository link.</span>
+                    </div>
+                    <h4>Lessons Learned</h4>
+                    <p>Developing Project 2 helped me understand how personal data, online data and sensor events can be managed separately through repositories and ViewModels. Handling loading, connection failures, sensor availability and secure cloud permissions is important when developing an application intended to work in different conditions.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="container" id="reflection" aria-labelledby="reflection-heading">
+            <h2 class="section-title" id="reflection-heading">📖 Reflection &amp; Learning Journey</h2>
+            <div class="group-card">
+                <h3>My Mobile Programming Journey</h3>
+                <p>From Lab 1 to Project 2, I progressed from arranging basic Compose components to building interactive, multi-screen applications with shared ViewModel state and persistent Room storage. The transition to external APIs and Firebase introduced challenges such as asynchronous requests, connection failures and separating personal records from community data. Sensor integration also taught me to consider hardware availability, user permissions and the screen lifecycle. Through WellNest, I aim to apply the skills I have learned to support SDG 3 by encouraging practical wellness habits and responsible sharing.</p>
+            </div>
+        </section>
+
+        <section class="container" id="skills" aria-labelledby="skills-heading">
+            <h2 class="section-title" id="skills-heading">🛠 Skills &amp; Tech Stack</h2>
+            <div class="group-card">
+                <div class="skills">
+                    <span class="skill">Kotlin</span>
+                    <span class="skill">Android Studio</span>
+                    <span class="skill">Jetpack Compose</span>
+                    <span class="skill">Material 3</span>
+                    <span class="skill">Compose Navigation</span>
+                    <span class="skill">ViewModel</span>
+                    <span class="skill">Coroutines &amp; Flow</span>
+                    <span class="skill">Room / SQLite</span>
+                    <span class="skill">Retrofit / REST API</span>
+                    <span class="skill">Open-Meteo</span>
+                    <span class="skill">Firebase Authentication</span>
+                    <span class="skill">Cloud Firestore</span>
+                    <span class="skill">Android SensorManager</span>
+                    <span class="skill">Git &amp; GitHub</span>
+                    <span class="skill">GitHub Pages</span>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="resources" aria-labelledby="resources-heading">
+            <h2 class="section-title" id="resources-heading">📚 Resources &amp; References</h2>
+            <div class="group-card">
+                <h3>Official Documentation</h3>
+                <ul class="resource-links">
+                    <li><a href="https://developer.android.com/develop/ui/compose" target="_blank" rel="noopener noreferrer">Android Developers — Jetpack Compose</a></li>
+                    <li><a href="https://developer.android.com/develop/ui/views/navigation" target="_blank" rel="noopener noreferrer">Android Developers — Navigation</a></li>
+                    <li><a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener noreferrer">Android Developers — Room Database</a></li>
+                    <li><a href="https://square.github.io/retrofit/" target="_blank" rel="noopener noreferrer">Retrofit — REST API Library</a></li>
+                    <li><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo — Weather API Documentation</a></li>
+                    <li><a href="https://firebase.google.com/docs/auth/android/anonymous-auth" target="_blank" rel="noopener noreferrer">Firebase — Anonymous Authentication</a></li>
+                    <li><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener noreferrer">Firebase — Cloud Firestore</a></li>
+                    <li><a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview" target="_blank" rel="noopener noreferrer">Android Developers — Sensors Overview</a></li>
+                    <li><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">GitHub Pages Documentation</a></li>
+                </ul>
+                <div class="scenario-box">
+                    <h3>AI Assistance Acknowledgement</h3>
+                    <p>ChatGPT was used to assist with extending the supplied WellNest Kotlin code, improving the e-Portfolio content, preparing setup guidance and drafting explanations. I am responsible for reviewing these materials, verifying the application and demonstrating my understanding of the implemented features.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Ain Zahirah Binti Ainuddin</strong></p>
+        <p>A216718</p>
+        <p>© 2026 Mobile Programming e-Portfolio</p>
+    </footer>
+
+    <script>
+        /*
+         * EDIT THIS SECTION BEFORE SUBMITTING.
+         * Enter actual Unlisted YouTube URLs, actual GitHub/folder URLs,
+         * and change the instructor spelling if necessary.
+         * Upload the screenshot files below to an images folder in your repository,
+         * or edit the filenames. Do not use fabricated evidence.
+         */
+        const PORTFOLIO = {
+            instructor: "Rimaniza",
+            videos: {
+                lab1: "https://youtu.be/XHiyJ4CCRMk",
+                lab2: "https://youtu.be/IfAdA_m1KeQ",
+                lab3: "https://youtu.be/Y6Gf626Yf04",
+                lab4: "https://youtu.be/BsK0GVG2Zs8",
+                lab5: "https://youtu.be/VtNxF8NdRWo",
+                project1: "https://youtu.be/zflRDsatCCQ",
+                project2: ""
+            },
+            links: {
+                labs: "",
+                project1: "",
+                project2: ""
+            },
+            
+        };
+
+        const profilePhoto = document.querySelector(".profile-photo");
+        const profileFallback = document.querySelector(".profile-fallback");
+        function showProfilePhoto() {
+            profilePhoto.hidden = false;
+            profileFallback.hidden = true;
+        }
+        profilePhoto.addEventListener("load", showProfilePhoto);
+        profilePhoto.addEventListener("error", () => {
+            profilePhoto.hidden = true;
+            profileFallback.hidden = false;
+        });
+        if (profilePhoto.complete && profilePhoto.naturalWidth > 0) showProfilePhoto();
+
+        document.getElementById("instructor-name").textContent = PORTFOLIO.instructor;
+
+        function youtubeId(raw) {
+            if (!raw) return null;
+            try {
+                const url = new URL(raw);
+                if (url.protocol !== "https:") return null;
+                const host = url.hostname.toLowerCase();
+                const parts = url.pathname.split("/").filter(Boolean);
+                let id = null;
+                if (host === "youtu.be") id = parts[0];
+                else if (["youtube.com", "www.youtube.com", "m.youtube.com", "www.youtube-nocookie.com"].includes(host)) {
+                    if (url.pathname === "/watch") id = url.searchParams.get("v");
+                    else if (["embed", "shorts", "live"].includes(parts[0])) id = parts[1];
+                }
+                return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+            } catch (_) { return null; }
+        }
+        function safeUrl(raw) {
+            try {
+                const url = new URL(raw);
+                return url.protocol === "https:" ? url.href : null;
+            } catch (_) { return null; }
+        }
+
+        // YouTube needs a real website referrer for embedded playback.
+        // A file:// preview cannot provide that referrer: show the real video
+        // thumbnail and open YouTube instead of an Error 153 iframe.
+        const canEmbedYouTube = (location.protocol === "http:" || location.protocol === "https:")
+            && window.origin !== "null";
+
+        document.querySelectorAll("[data-video]").forEach(slot => {
+            const id = youtubeId(PORTFOLIO.videos[slot.dataset.video]);
+            if (!id) return;
+
+            const watchUrl = "https://www.youtube.com/watch?v=" + id;
+            const title = slot.dataset.title || "WellNest video";
+
+            const preview = document.createElement("a");
+            preview.className = "youtube-preview";
+            preview.href = watchUrl;
+            preview.target = "_blank";
+            preview.rel = "noopener noreferrer";
+            preview.setAttribute("aria-label", "Play " + title);
+
+            const thumbnail = document.createElement("img");
+            thumbnail.alt = title + " — YouTube thumbnail";
+            thumbnail.loading = "lazy";
+            thumbnail.referrerPolicy = "strict-origin-when-cross-origin";
+            thumbnail.addEventListener("error", () => {
+                thumbnail.remove();
+                preview.classList.add("thumbnail-unavailable");
+            });
+            thumbnail.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+
+            const play = document.createElement("span");
+            play.className = "play-button";
+            play.setAttribute("aria-hidden", "true");
+            play.textContent = "▶";
+
+            const caption = document.createElement("span");
+            caption.className = "preview-caption";
+            caption.textContent = title;
+            preview.append(thumbnail, play, caption);
+
+            const link = document.createElement("a");
+            link.className = "video-link";
+            link.href = watchUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Watch on YouTube";
+
+            if (canEmbedYouTube) {
+                preview.addEventListener("click", event => {
+                    // Respect Ctrl/Command-click and opening in a new tab.
+                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                    event.preventDefault();
+                    const frame = document.createElement("iframe");
+                    frame.title = title;
+                    // Set the policy before setting src; never spoof the referrer.
+                    frame.referrerPolicy = "strict-origin-when-cross-origin";
+                    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                    frame.allowFullscreen = true;
+                    frame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1";
+                    preview.replaceWith(frame);
+                });
+                slot.replaceChildren(preview, link);
+            } else {
+                const help = document.createElement("p");
+                help.className = "video-help";
+                help.textContent = "For in-page playback, open this portfolio via Live Server or GitHub Pages.";
+                slot.replaceChildren(preview, link, help);
+            }
+        });
+        document.querySelectorAll("[data-link]").forEach(slot => {
+            const url = safeUrl(PORTFOLIO.links[slot.dataset.link]);
+            if (!url) return;
+            const link = document.createElement("a");
+            link.className = "btn";
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = slot.dataset.label;
+            slot.replaceChildren(link);
+        });
+        document.querySelectorAll("[data-evidence]").forEach(container => {
+            for (const evidence of PORTFOLIO.screenshots?.[container.dataset.evidence] || []) {
+                const figure = document.createElement("figure");
+                const placeholder = document.createElement("div");
+                placeholder.className = "missing-evidence";
+                placeholder.textContent = "Add screenshot: " + evidence.file;
+                const image = document.createElement("img");
+                image.alt = evidence.caption;
+                image.loading = "lazy";
+                image.hidden = true;
+                image.style.display = "none";
+                image.addEventListener("load", () => {
+                    image.hidden = false;
+                    image.style.display = "block";
+                    placeholder.remove();
+                });
+                image.addEventListener("error", () => image.remove());
+                const caption = document.createElement("figcaption");
+                caption.textContent = evidence.caption;
+                figure.append(placeholder, image, caption);
+                container.append(figure);
+                image.src = evidence.file;
+            }
+        });
+    </script>
+</body>
+</html>
